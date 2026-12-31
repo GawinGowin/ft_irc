@@ -39,7 +39,7 @@ make
 ## Docker
 
 ```bash
-docker compose up -d ft_irc
+docker compose up -d --build ft_irc
 ```
 
 # Testing
@@ -53,7 +53,7 @@ make test
 ## load tests
 
 ```bash
-docker compose -f docker-compose.loadgen.yaml up -d
+docker compose -f docker-compose.loadgen.yaml up -d --build
 ```
 
 ## E2E tests
@@ -62,6 +62,6 @@ The e2e tests are located in the `tests/e2e` directory.
 The test cases jsons are located in the same directory.
 
 ```bash
-docker compose up -d \
+docker compose up -d --build \
 python3 tests/e2e/irc_e2e.py --org localhost:6667 --alt localhost:6668 $TESTCASE_JSONS ...  \
 ```
