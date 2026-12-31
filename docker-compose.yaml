@@ -13,7 +13,9 @@ services:
     restart: unless-stopped
 
   ft_irc:
-    image: ghcr.io/gawingowin/ft_irc:latest
+    build:
+      context: .
+      target: release
     container_name: ft_irc
     environment:
       - PUID=1000
